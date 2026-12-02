@@ -17,6 +17,14 @@ class BaseModelGuardTest {
         assertFalse("a SAFE verdict must not carry the model's scam reason", f.reason == "base says")
     }
 
+    @Test fun aLabelTheRulesRaisedDoesNotShowTheModelsSafeReason() {
+        val text = "Sir aapke phone pe ek OTP aaya hoga, woh jaldi bata dijiye"
+        val f = decide(text, LlmResult(Label.SAFE, 0.9, "Normal conversation", null, fineTuned = true))
+        assertTrue(f.label != Label.SAFE)
+        assertFalse("a warning must not say 'Normal conversation'", f.reason == "Normal conversation")
+        assertTrue(f.reason.isNotBlank())
+    }
+
     @Test fun baseModelSuspiciousAloneIsDropped() {
         assertEquals(Label.SAFE, decide("Team meeting moved to 4 pm", base(Label.SUSPICIOUS, 0.95)).label)
     }

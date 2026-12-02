@@ -68,6 +68,7 @@ object Fusion {
         }
         var label = llm.label
         var modelConf = llm.confidence
+        var raisedByRules = false
         if (!llm.fineTuned && rules.label == Label.SAFE && label != Label.SAFE) {
             // Base model alone: no rule backs it. Demote to SUSPICIOUS (confident SCAM) or SAFE (anything less).
             if (label == Label.SCAM && modelConf >= FusionWeights.BASE_MODEL_ALONE_MIN_CONF) {
@@ -77,15 +78,22 @@ object Fusion {
             }
         }
         if (rules.score >= FusionWeights.RAISE_TO_SCAM_AT && label != Label.SCAM) {
-            label = Label.SCAM; modelConf = FusionWeights.RAISED_MODEL_CONF
+            label = Label.SCAM; modelConf = FusionWeights.RAISED_MODEL_CONF; raisedByRules = true
         } else if (rules.score >= FusionWeights.RAISE_TO_SUSPICIOUS_AT && label == Label.SAFE) {
-            label = Label.SUSPICIOUS; modelConf = FusionWeights.RAISED_MODEL_CONF
+            label = Label.SUSPICIOUS; modelConf = FusionWeights.RAISED_MODEL_CONF; raisedByRules = true
         }
         val confidence = (FusionWeights.GEMMA * modelConf + FusionWeights.RULES * RuleScorer.support(rules, label))
             .coerceIn(0.0, 1.0)
         val type = if (label == Label.SAFE) null else llm.scamType ?: ruleType
-        // A demoted base-model alarm keeps no model reason ("Fake CBI threat" on a SAFE verdict would contradict it).
-        val reason = if (label == Label.SAFE && llm.label != Label.SAFE) rules.reason else llm.reason.ifBlank { rules.reason }
+        // The reason must explain the label shown: a demoted base-model alarm drops the model's reason ("Fake CBI threat"
+        // on SAFE), and a label the rules raised drops a model reason written for a lower label ("Normal conversation"
+        // on SUSPICIOUS) for the rules' own.
+        val modelReasonFits = !raisedByRules || llm.label == label
+        val reason = when {
+            label == Label.SAFE && llm.label != Label.SAFE -> rules.reason
+            !modelReasonFits -> rules.reason.ifBlank { llm.reason }
+            else -> llm.reason.ifBlank { rules.reason }
+        }
         return FusedResult(label, confidence, type, rules.triggers, "gemma+rules", reason)
     }
 

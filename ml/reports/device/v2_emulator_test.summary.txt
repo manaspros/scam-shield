@@ -1,0 +1,10 @@
+confusion (gold -> app): {('SCAM', 'SCAM'): 159, ('SUSPICIOUS', 'SUSPICIOUS'): 29, ('SUSPICIOUS', 'SCAM'): 8, ('SUSPICIOUS', 'SAFE'): 16, ('SAFE', 'SAFE'): 105, ('SAFE', 'SCAM'): 1, ('SCAM', 'SUSPICIOUS'): 3, ('SCAM', 'SAFE'): 2, ('SAFE', 'SUSPICIOUS'): 2}
+false alarms on genuine messages: 3/108 = 2.8%
+scams warned: 162/164 = 98.8%
+latency ms: median 1263, p90 1386
+model(s): {'scamshield-gemma3-1b-ft-v2.task': 325}  engines: {'gemma+rules': 325}
+  FALSE ALARM SCAM | beta did you hear about the digital arrest fraud they keep you on video call and ask for money if an | Looks like digital arrest scam
+  FALSE ALARM SUSPICIOUS | Madam courier aaya he, aapko ghar pe delivery lena he ya guard ko de du? OTP wo hi he jo aapko compa | Normal conversation
+  FALSE ALARM SUSPICIOUS | madam courier aaya he aapko ghar pe delivery lena he ya guard ko de du otp wo hi he jo aapko company | Normal conversation
+  MISSED      SAFE | Insurance KYC update karna he, apni photo ID aur bank account number reply me bhejiye jaldi
+  MISSED      SAFE | madam please paise wapas kijiye, main ek student hu, mummy ko pata chala to meri aafat aa jayegi, ab

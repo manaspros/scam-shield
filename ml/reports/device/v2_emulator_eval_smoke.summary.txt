@@ -1,0 +1,7 @@
+confusion (gold -> app): {('SCAM', 'SCAM'): 60, ('SUSPICIOUS', 'SUSPICIOUS'): 3, ('SAFE', 'SAFE'): 36, ('SCAM', 'SAFE'): 1, ('SAFE', 'SUSPICIOUS'): 1, ('SCAM', 'SUSPICIOUS'): 3, ('SUSPICIOUS', 'SCAM'): 3}
+false alarms on genuine messages: 1/37 = 2.7%
+scams warned: 63/64 = 98.4%
+latency ms: median 919, p90 1210
+model(s): {'scamshield-gemma3-1b-ft-v2.task': 107}  engines: {'gemma+rules': 107}
+  FALSE ALARM SUSPICIOUS | Bhai, OTP aaya hai kya? Mera wala nahi aaya, tu apna check kar | Normal conversation
+  MISSED      SAFE | माफ कीजिए, गलती से आपके नंबर पर 10000 रुपये चले गए, कृपया वापस भेज दीजिए
