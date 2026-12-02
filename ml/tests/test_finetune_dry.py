@@ -24,7 +24,8 @@ def T1_11_formatsExamples():
 def T1_11_convertDryRunArgs():
     steps = convert_task.plan(Path("a"), Path("w"), Path("w/m.task"))
     text = str(steps)
-    for needle in ("google/gemma-3-1b-it", "int4", "m.task", "litert-torch==", "mediapipe=="):
+    for needle in ("google/gemma-3-1b-it", "int4", "m.task", ".venv-convert", ".venv-bundle", "--kv_cache_max_len=2048",
+                   "--transpose_kv_cache=False", "<end_of_turn>"):
         assert needle in text
     assert not [m for m in HEAVY if m in sys.modules]
 

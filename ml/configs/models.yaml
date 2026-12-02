@@ -57,8 +57,11 @@ systems:
   # Fine-tuned (LoRA, ml/configs/lora/<model>.yaml). Trained on both prompts, so both are scored.
   gemma3-270m+ft/fewshot/raw:  {model: gemma3-270m, prompt: fewshot, template: raw, adapter: out/lora/gemma3-270m}
   gemma3-270m+ft/short/raw:    {model: gemma3-270m, prompt: short, template: raw, adapter: out/lora/gemma3-270m}
-  gemma3-1b+ft/fewshot/raw:    {model: gemma3-1b, prompt: fewshot, template: raw, adapter: out/lora/gemma3-1b}
-  gemma3-1b+ft/short/raw:      {model: gemma3-1b, prompt: short, template: raw, adapter: out/lora/gemma3-1b}
+  # Shipped as scamshield-gemma3-1b-ft-v2.task: LoRA on v2 train + augment.py rows (ml/scamshield_ml/augment.py).
+  # 2 epochs (val loss lowest); 3 epochs (gemma3-1b+ft-e3) overfits and gives more false alarms.
+  gemma3-1b+ft/fewshot/raw:    {model: gemma3-1b, prompt: fewshot, template: raw, adapter: out/lora/gemma3-1b-e2}
+  gemma3-1b+ft/short/raw:      {model: gemma3-1b, prompt: short, template: raw, adapter: out/lora/gemma3-1b-e2}
+  gemma3-1b+ft-e3/short/raw:   {model: gemma3-1b, prompt: short, template: raw, adapter: out/lora/gemma3-1b-e3}
   qwen3.5-0.8b+ft/fewshot/raw: {model: qwen3.5-0.8b, prompt: fewshot, template: raw, adapter: out/lora/qwen3.5-0.8b}
   qwen3.5-0.8b+ft/short/raw:   {model: qwen3.5-0.8b, prompt: short, template: raw, adapter: out/lora/qwen3.5-0.8b}
   gemma4-e2b+ft/fewshot/raw:   {model: gemma4-e2b, prompt: fewshot, template: raw, adapter: out/lora/gemma4-e2b}

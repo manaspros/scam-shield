@@ -4,7 +4,7 @@ package com.hackasol.scamshield.core
 object ModelConfig {
     const val URL = "https://github.com/AB527/open-model/releases/download/v1/gemma3-1b-it-int4.task"
     const val FILENAME = "gemma3-1b-it-int4.task"
-    // shortcut: no checksum pinned, so no integrity check on the download; pin one and verify it in ModelDownloader.finish before release.
+    // Third-party mirror of Google's file: no checksum pinned. Pinned models (ModelSpec.sha256) are verified in ModelDownloader.finish.
     val SHA256: String? = null
 }
 
@@ -40,12 +40,23 @@ object ModelCatalog {
     const val SCAMSHIELD_LLM_ID = "scamshield-llm-v1"
     const val URL_SCAMSHIELD_LLM = "https://github.com/AB527/open-model/releases/download/ScamShieldLLM-v1/scamshield-llm-v1.task"
 
+    /**
+     * ScamShield's fine-tuned model (LoRA on Gemma 3 1B, ml/scamshield_ml/finetune.py, 2 epochs, int4 block32, KV 2048).
+     * Listed after the base 1B so recommend() picks it on every phone that can run a 1B model. Needs MediaPipe
+     * tasks-genai >= 0.10.35: files from litert-torch 0.10 give garbage on 0.10.24.
+     */
+    const val FINE_TUNED_ID = "scamshield-gemma3-1b-ft-v2"
+    const val FINE_TUNED_FILE = "scamshield-gemma3-1b-ft-v2.task"
+    const val URL_FINE_TUNED = "https://github.com/manaspros/scam-shield/releases/download/model-v2/$FINE_TUNED_FILE"
+    const val SHA256_FINE_TUNED = "b24b35165a9747441df9d183afec4239b7b0a752de22baf8fd59184598e82037"
+
     // TODO(host): 3n-E2B (3.1 GB) is over GitHub's 2 GB asset limit; host it elsewhere and fill in its URL.
     val all: List<ModelSpec> = listOf(
         ModelSpec("gemma3-270m", "Gemma 3 · 270M", "gemma3-270m-it-q8.task", URL_270M, 304, 3_000, "fast"),
         // Before the 1B on purpose: recommend() takes the last model that fits, so the default stays Gemma 3 1B.
         ModelSpec(SCAMSHIELD_LLM_ID, "ScamShield LLM · v1", "scamshield-llm-v1.task", URL_SCAMSHIELD_LLM, 528, 4_000, "balanced"),
         ModelSpec(DEFAULT_ID, "Gemma 3 · 1B", ModelConfig.FILENAME, ModelConfig.URL, 555, 4_000, "balanced"),
+        ModelSpec(FINE_TUNED_ID, "ScamShield LLM · v2", FINE_TUNED_FILE, URL_FINE_TUNED, 552, 4_000, "best", SHA256_FINE_TUNED),
         ModelSpec("gemma3n-e2b", "Gemma 3n · E2B", "gemma-3n-E2B-it-int4.task", null, 3_100, 8_000, "best"),
     )
 

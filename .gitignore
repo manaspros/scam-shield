@@ -54,6 +54,7 @@ build/
 local.properties
 .env*
 .venv/
+.venv-*/
 data/eval/real/
 *.keystore
 *.jks

@@ -96,6 +96,15 @@ List<ModelSpec>? parseManifest(String? raw) {
   }
 }
 
+/// The online list plus every built-in model it does not name (by id), appended after it. A model added to the app
+/// (e.g. the fine-tuned ScamShield LLM v2) stays offered while models.json in the shared release lags behind; the
+/// online entry wins whenever both have the same id.
+List<ModelSpec> mergeWithBuiltIn(List<ModelSpec> remote, [List<ModelSpec> builtIn = kFallbackCatalog]) {
+  final ids = {for (final m in remote) m.id};
+  final files = {for (final m in remote) m.file};
+  return [...remote, ...builtIn.where((m) => !ids.contains(m.id) && !files.contains(m.file))];
+}
+
 /// The live model list: built-in until the online models.json (or its cached copy) is read.
 abstract final class ModelCatalogStore {
   static const prefsKey = 'models_v1';
@@ -118,7 +127,7 @@ abstract final class ModelCatalogStore {
       final m = jsonDecode(raw) as Map;
       final list = parseManifest(m['raw'] as String?);
       if (list != null) {
-        models.value = list;
+        models.value = mergeWithBuiltIn(list);
         updated.value = DateTime.fromMillisecondsSinceEpoch((m['at'] as num?)?.toInt() ?? 0);
       }
     } catch (_) {
@@ -135,7 +144,7 @@ abstract final class ModelCatalogStore {
       final list = parseManifest(raw);
       if (list == null) return false;
       final now = DateTime.now();
-      models.value = list;
+      models.value = mergeWithBuiltIn(list);
       updated.value = now;
       unawaited(_prefs.set(prefsKey, jsonEncode({'at': now.millisecondsSinceEpoch, 'raw': raw})));
       return true;

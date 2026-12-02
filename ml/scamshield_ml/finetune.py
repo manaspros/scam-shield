@@ -70,11 +70,14 @@ def main() -> None:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--augment", action="store_true", help="add scamshield_ml.augment rows to TRAIN")
     ap.add_argument("--epochs", type=float)
+    ap.add_argument("--out", help="output dir under ml/ (default out/lora/<model>)")
     args = ap.parse_args()
 
     cfg = resolve(yaml.safe_load(args.config.read_text()), args.model)
     if args.epochs:
         cfg = {**cfg, "epochs": args.epochs}
+    if args.out:
+        cfg = {**cfg, "output_dir": args.out}
     if args.data == "v1":
         train = [format_example(r) for r in train_rows(args.limit)]
         val = []
