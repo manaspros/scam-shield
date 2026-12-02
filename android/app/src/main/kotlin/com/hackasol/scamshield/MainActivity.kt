@@ -213,6 +213,7 @@ class MainActivity : FlutterActivity() {
             sizeMb = call.argument<Number>("sizeMb")?.toInt() ?: 600,
             minRamMb = call.argument<Number>("minRamMb")?.toInt() ?: 0,
             tier = "remote",
+            sha256 = call.argument<String>("sha256")?.trim()?.lowercase()?.takeIf { Regex("^[0-9a-f]{64}$").matches(it) },
         )
     }
 

@@ -20,6 +20,9 @@ package com.hackasol.scamshield.core
  * The model is expected to continue with one JSON line (parsed by [LlmOutputParser]).
  * Lengths are in UTF-16 code units (Kotlin String.take); Python must slice the same way for non-BMP text.
  */
+/** Which header a model is prompted with: FEWSHOT for base models, SHORT for our LoRA fine-tuned ones. */
+enum class PromptStyle { FEWSHOT, SHORT }
+
 object GemmaPrompt {
     private const val HEADER = """You are a fraud detector for Indian phone calls and messages. Classify the STATEMENT (a call line, SMS, WhatsApp message or app notification) as SAFE, SUSPICIOUS or SCAM. Text may be English, Hindi (Devanagari) or Hinglish.
 SCAM: asks for OTP/PIN/CVV/password, threatens arrest or "digital arrest", says police/CBI/customs/courier has a case against you, asks to move money to a "safe account", install AnyDesk/an app, or keep the call secret.
@@ -51,8 +54,20 @@ STATEMENT: "Your Flipkart order has been shipped and will arrive tomorrow"
 
     const val CALL_CONTEXT_LABEL = "Earlier in this call"
 
-    fun build(text: String, context: List<String>, contextLabel: String = CALL_CONTEXT_LABEL): String {
-        val sb = StringBuilder(HEADER)
+    /**
+     * Instruction for LoRA fine-tuned models (ml/scamshield_ml/prompt.py SHORT_HEADER, byte for byte). The few-shot
+     * HEADER is ~650 tokens of prefill on every message; a fine-tuned model has the examples in its weights, so this
+     * cuts phone latency roughly 5x. Never send it to a base model: without the examples it guesses.
+     */
+    const val SHORT_HEADER = "Classify the Indian call or message STATEMENT as SAFE, SUSPICIOUS or SCAM with scam_type " +
+        "(NONE for SAFE). Answer with one line of JSON.\n"
+
+    fun build(text: String, context: List<String>, contextLabel: String = CALL_CONTEXT_LABEL): String =
+        build(text, context, contextLabel, PromptStyle.FEWSHOT)
+
+    /** Same context and STATEMENT lines for both styles; only the header differs. */
+    fun build(text: String, context: List<String>, contextLabel: String, style: PromptStyle): String {
+        val sb = StringBuilder(if (style == PromptStyle.SHORT) SHORT_HEADER else HEADER)
         val ctx = context.filter { it.isNotBlank() }.takeLast(2)
         if (ctx.isNotEmpty()) sb.append('\n').append(contextLabel).append(": ").append(ctx.joinToString(" | ") { "\"${it.take(150)}\"" }).append('\n')
         sb.append("STATEMENT: \"").append(text.take(300).replace("\"", "'")).append("\"\n")

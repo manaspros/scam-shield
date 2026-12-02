@@ -20,10 +20,12 @@ data class ModelSpec(
     val sizeMb: Int,
     val minRamMb: Int,
     val tier: String, // "fast" | "balanced" | "best"
+    /** Lower-case hex SHA-256 of the file; null = not pinned (size check only). */
+    val sha256: String? = null,
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "id" to id, "name" to name, "file" to file, "url" to url,
-        "sizeMb" to sizeMb, "minRamMb" to minRamMb, "tier" to tier, "available" to (url != null),
+        "sizeMb" to sizeMb, "minRamMb" to minRamMb, "tier" to tier, "available" to (url != null), "sha256" to sha256,
     )
 }
 
@@ -50,6 +52,15 @@ object ModelCatalog {
     fun byId(id: String?): ModelSpec? = all.firstOrNull { it.id == id }
 
     fun byFile(file: String?): ModelSpec? = all.firstOrNull { it.file == file }
+
+    /**
+     * Our LoRA fine-tuned files carry "-ft" in the file name (e.g. scamshield-gemma3-1b-ft-v2.task), whether they come
+     * from this list, the online models.json or a side-loaded file. Only those are trusted with the short prompt and
+     * full say over the label; every other file is a base model, prompted few-shot and checked by [Fusion]'s guard.
+     */
+    fun isFineTuned(file: String?): Boolean = file != null && Regex("(?i)(^|[-_.])ft([-_.]|$)").containsMatchIn(file)
+
+    fun promptStyle(file: String?): PromptStyle = if (isFineTuned(file)) PromptStyle.SHORT else PromptStyle.FEWSHOT
 
     /** Space to keep free beyond the file itself (DownloadManager temp + app data). */
     const val HEADROOM_MB = 150

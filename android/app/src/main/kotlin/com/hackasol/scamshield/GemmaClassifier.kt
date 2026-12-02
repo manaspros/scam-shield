@@ -163,10 +163,12 @@ object GemmaClassifier {
                         .setRandomSeed(0)
                         .build()
                     session = LlmInferenceSession.createFromOptions(engine, sOpts)
-                    session.addQueryChunk(GemmaPrompt.build(text, context, contextLabel))
+                    val file = modelPath?.let { File(it).name }
+                    val fineTuned = ModelCatalog.isFineTuned(file)
+                    session.addQueryChunk(GemmaPrompt.build(text, context, contextLabel, ModelCatalog.promptStyle(file)))
                     val raw = session.generateResponse()
-                    Log.d(TAG, "rawLen=${raw.length}")   // the raw reply can echo the message text
-                    LlmOutputParser.parse(raw)
+                    Log.d(TAG, "rawLen=${raw.length} ft=$fineTuned")   // the raw reply can echo the message text
+                    LlmOutputParser.parse(raw)?.copy(fineTuned = fineTuned)
                 } catch (t: Throwable) {
                     Log.e(TAG, "inference failed", t)
                     null

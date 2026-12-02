@@ -12,6 +12,7 @@ class ModelSpec {
     this.url,
     this.isNew = false,
     this.note = const {},
+    this.sha256,
   });
 
   factory ModelSpec.fromMap(Map<Object?, Object?> m) => ModelSpec(
@@ -23,6 +24,7 @@ class ModelSpec {
         minRamMb: (m['minRamMb'] as num?)?.toInt() ?? 0,
         tier: '${m['tier'] ?? 'balanced'}',
         isNew: m['isNew'] == true,
+        sha256: _sha(m['sha256']),
         note: {
           for (final e in ((m['note'] as Map?) ?? const {}).entries)
             if (e.value is String) '${e.key}': e.value as String,
@@ -32,6 +34,14 @@ class ModelSpec {
   final String id, name, file, tier;
   final String? url;
   final int sizeMb, minRamMb;
+
+  /// Lower-case hex SHA-256 of the file (models.json `sha256`); native deletes a download that does not match.
+  final String? sha256;
+
+  static String? _sha(Object? v) {
+    final s = v is String ? v.trim().toLowerCase() : '';
+    return RegExp(r'^[0-9a-f]{64}$').hasMatch(s) ? s : null;
+  }
 
   /// Shown with a NEW badge (set in models.json).
   final bool isNew;
@@ -44,7 +54,7 @@ class ModelSpec {
 
   /// What native needs to download this model.
   Map<String, Object?> toArgs() =>
-      {'modelId': id, 'name': name, 'file': file, 'url': url, 'sizeMb': sizeMb, 'minRamMb': minRamMb};
+      {'modelId': id, 'name': name, 'file': file, 'url': url, 'sizeMb': sizeMb, 'minRamMb': minRamMb, 'sha256': sha256};
 
   bool get available => url != null;
 

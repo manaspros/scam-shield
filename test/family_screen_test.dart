@@ -38,6 +38,9 @@ void main() {
     expect(find.byKey(const Key('family_no_warning')), findsNothing);
 
     await t.scrollUntilVisible(find.byKey(const Key('family_no')), 100);
+    // scrollUntilVisible stops once any pixel shows; centre the button so the tap lands on it.
+    await t.ensureVisible(find.byKey(const Key('family_no')));
+    await t.pump();
     await t.tap(find.byKey(const Key('family_no')));
     await t.pump();
     await t.scrollUntilVisible(find.byKey(const Key('family_no_warning')), 100);

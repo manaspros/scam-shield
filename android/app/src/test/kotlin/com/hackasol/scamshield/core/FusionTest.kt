@@ -6,8 +6,9 @@ import org.junit.Test
 
 class FusionTest {
     private fun rules(score: Double, label: Label) = RuleResult(score, label, listOf("t"), "rule reason")
+    // The fine-tuned model's contract: it decides, rules only raise. The base-model guard is BaseModelGuardTest.
     private fun llm(label: Label, conf: Double, type: ScamType? = null, reason: String = "llm reason") =
-        LlmResult(label, conf, reason, type)
+        LlmResult(label, conf, reason, type, fineTuned = true)
 
     @Test fun T1_5_gemmaDecides() {
         // weak rules never override the model, in either direction

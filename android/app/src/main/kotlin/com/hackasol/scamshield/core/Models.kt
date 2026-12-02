@@ -63,7 +63,14 @@ enum class ScamType { OTP, KYC, DIGITAL_ARREST, COURIER_CUSTOMS, FAKE_QR, LOAN_A
     }
 }
 
-data class LlmResult(val label: Label, val confidence: Double, val reason: String, val scamType: ScamType? = null)
+/** [fineTuned]: the answer came from our fine-tuned model (see ModelCatalog.isFineTuned); base-model answers are guarded in Fusion. */
+data class LlmResult(
+    val label: Label,
+    val confidence: Double,
+    val reason: String,
+    val scamType: ScamType? = null,
+    val fineTuned: Boolean = false,
+)
 
 data class Verdict(
     val text: String,

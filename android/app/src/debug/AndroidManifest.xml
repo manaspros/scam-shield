@@ -4,4 +4,13 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <application>
+        <!-- Debug builds only: scripts/device_eval.py replays test CSVs through the real pipeline over adb.
+             Exported so adb can reach it; this manifest and the receiver exist only in debug builds. -->
+        <receiver android:name=".DebugClassifyReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.hackasol.scamshield.DEBUG_CLASSIFY" />
+            </intent-filter>
+        </receiver>
+    </application>
 </manifest>
