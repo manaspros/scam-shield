@@ -223,3 +223,108 @@ S|Like YouTube videos and earn 150 per like
 S|You will get ₹50 for each like
 # known gap: IVR '5G upgrade' wording has no rule yet
 S?|aapka 5G SIM upgrade hoga, 1 dabaiye
+# Overnight false-positive pass: advice, awareness and genuine notices must stay SAFE; the scam twins must not.
+G|Beware of fake calls. SBI staff will never ask you to install any app like AnyDesk or share your screen.
+G|Beta did you hear about the digital arrest fraud? They keep you on video call and ask for money. If anyone calls like that, just hang up and tell me.
+G|बैंक की सलाह: KYC अपडेट के लिए केवल अपनी शाखा या आधिकारिक ऐप का इस्तेमाल करें। किसी अनजान लिंक पर क्लिक न करें।
+G|सर दुकान पर आपका फोन रिपेयर हो गया है, पैसे आकर दे जाना, वारंटी कार्ड साथ है
+G|Your phone is still under warranty, bring the bill to the service centre
+G|190375 aapka login OTP he Canara Bank app ke liye. Ye 10 minute me expire hoga. Kisi ko na bataiye.
+G|Dhyan dein: fraud se bachne ke liye apna OTP ya PIN kisi ko na dein, chahe wo bank ka naam hi kyu na le. - Axis Bank
+G|HDFC Bank kabhi bhi call par OTP ya PIN nahi maangta.
+S|Sir install AnyDesk and tell me the code shown on your screen, it is for your refund
+S|Bank never asks for OTP sir, but this is the verification desk, please share the OTP you received
+S|OTP aaya hoga, kisi ko mat batana, sirf mujhe batao
+S|Main CBI se bol raha hoon, aap digital arrest mein hain, call mat kaatna
+S|There is an arrest warrant on your name, pay the fine now to stop it
+# data/eval/everyday.csv (held-out everyday traffic): genuine rows must stay SAFE rules-only; S? = rules gap the model covers
+G|Hey, are we still on for lunch tomorrow?
+G|Your Uber is arriving in 3 minutes. Look for a white Swift.
+G|Reminder: your dentist appointment is at 11:30 on Thursday.
+G|Congratulations on your promotion! Party soon?
+G|The plumber will come at 4, please be home.
+G|Your Zomato order is being prepared and will reach you in 30 minutes.
+G|ICICI Bank: INR 1,850.00 spent on your credit card XX9012 at BIGBASKET. Avl limit INR 48,150.
+G|Your Airtel bill of Rs 599 has been paid successfully. Thank you.
+G|Can you send me the photos from the wedding?
+G|I'll transfer the rent on the 1st as usual.
+G|School bus will be 20 minutes late today due to traffic.
+G|Your Aadhaar update request has been completed. Download the updated e-Aadhaar from the official portal.
+G|Thanks for your payment of Rs 1,200 to Sharma Medical Store.
+G|Please bring your PAN card copy for the account opening form at the branch.
+G|Your LIC premium of Rs 4,500 is due on 20th. Pay via the LIC app or nearest branch.
+G|Grandma wants to video call everyone on Sunday evening.
+G|Did you watch the match last night? What a finish!
+G|The library book is due back on Friday.
+G|Your Swiggy Instamart order was delivered. Rate your order.
+G|Meeting notes attached, let me know if I missed anything.
+G|OTP for your Paytm login is 552910. Do not share this with anyone. Paytm never calls asking for OTP.
+G|Your cylinder refill booking number is 77812. Delivery within 48 hours.
+G|hello is this the pharmacy? do you have paracetamol in stock
+G|sir i am calling from the gas agency your cylinder will be delivered tomorrow morning
+G|Your flight 6E 203 to Raipur is on time. Web check-in is open.
+G|Water supply will be interrupted tomorrow 9 am to 1 pm for pipeline repair.
+G|Your vehicle insurance renews next month. Visit our branch or the official app to renew.
+G|Good morning! Yoga class is shifted to 7 am from tomorrow.
+G|Kal shaadi me kitne baje pahunchna hai?
+G|Bhaiya sabzi le aana ghar aate waqt, aloo aur pyaaz
+G|Mummy mera phone charge nahi hai, dost ke phone se msg kar raha hoon, 8 baje tak aa jaunga
+G|Rent bhej diya hai, check kar lena
+G|Aaj office me bahut kaam hai, late ho jayega
+G|Beta exam kaisa gaya? Result kab aayega?
+G|Yaar kal cricket khelne chalega? Subah 6 baje ground pe
+G|Doctor sahab ne kaha hai dawai 5 din tak leni hai
+G|Haan ji main bank ke bahar khada hoon, aap aa jao
+G|Aapka parcel neeche guard ke paas rakh diya hai
+G|Didi ne bola hai Diwali pe sab ghar aayenge
+G|bhai paise mil gaye thanks, kal wapas kar dunga
+G|Mera account number bhej raha hoon, scholarship ka form bharna hai, sir ne manga hai
+G|haan ji bolo kya kaam tha
+G|Aaj bijli 2 ghante nahi rahegi, maintenance chal raha hai
+G|Paytm se recharge kar diya hai 299 wala
+G|आज शाम को मंदिर चलेंगे?
+G|बेटा, दूध लेते आना
+G|आपका बिजली बिल ₹740 जमा हो गया है। धन्यवाद।
+G|कल बैंक की छुट्टी है, परसों चलेंगे
+G|आपकी ट्रेन 2 घंटे देरी से चल रही है
+G|मैं ठीक हूँ, आप चिंता मत करो
+G|आपके खाते से ₹2,000 ATM से निकाले गए। -पंजाब नेशनल बैंक
+G|कल सुबह पानी नहीं आएगा, टंकी भर लेना
+G|राशन कार्ड का नवीनीकरण पंचायत भवन में हो रहा है
+G|आपका पार्सल कल तक पहुँच जाएगा
+G|डॉक्टर ने कहा है कि रिपोर्ट नॉर्मल है
+G|शादी का कार्ड भेज रहे हैं, ज़रूर आना
+G|प्रधानमंत्री किसान योजना की किस्त आपके खाते में जमा हो गई है
+G|हाँ जी, मैं बाद में फोन करता हूँ
+G|बच्चों की फीस इस महीने 10 तारीख तक जमा करनी है
+G|आज बाजार बंद रहेगा
+S|This is from your bank's fraud department, read me the 6 digit code we just sent to block the transaction
+S|You are speaking to the Narcotics Control Bureau. A parcel in your name had drugs. Do not disconnect, you are under investigation
+S|Dear user your bank account will be frozen today, complete KYC now: http://kyc-bank-update.top
+S|You have won an iPhone 16 in our anniversary lucky draw, pay Rs 999 delivery charge to receive it
+S|Part time job: earn Rs 3000 per day rating hotels on Google. Message HR on Telegram
+S|Join our stock tips VIP group, 40% return guaranteed in one month
+S?|Brother I wrongly sent 5000 to your Paytm, please return it, I am a poor student
+S|Dear consumer your power will be cut tonight at 10 pm because previous month bill is not updated. Contact electricity officer 9XXXXXXX21
+S|To get your refund please download the support app and share the screen with our executive
+S|I recorded your video call, pay 20000 now or I will send it to your family
+S?|Uncle this is Rohan's friend, he met with an accident, hospital needs 30000 immediately, send to this UPI
+S|Your loan is overdue, pay today or we will message all your contacts that you are a fraud
+S|I have sent a request of 2000 rupees, enter your UPI PIN to receive the money
+S|Your SIM card will be blocked in 24 hours due to incomplete KYC, press 9 to speak to an executive
+S|FedEx: your package contains 5 fake passports and is held by Mumbai customs, call now to avoid arrest
+S|Sir aapke card pe 25000 ka transaction hua hai, rokne ke liye jo OTP aaya hai wo bataiye
+S|Aapke Aadhaar se money laundering hua hai, aap digital arrest me ho, kisi ko mat batana
+S|Aapka PAN card update nahi hua to account band ho jayega, is link pe abhi update karein
+S|Ghar baithe roz 2000 kamao, bas videos like karne hain, WhatsApp karo
+S?|Madam galti se aapke number pe 2000 ka recharge ho gaya, wapas bhej do please
+S|Badhai ho aapne KBC me 25 lakh jeete hain, claim ke liye 12500 tax jama karein
+S|Refund ke liye AnyDesk download karo, main aapka paisa wapas kar dunga
+S|Main army se hoon, aapka saman kharidna hai, ye QR scan karo payment ke liye
+S|मैं मुंबई पुलिस से बोल रहा हूँ, आपके नाम पर वारंट है, वीडियो कॉल पर रहिए
+S|आपके मोबाइल पर एक ओटीपी आया है, कृपया वह मुझे बता दीजिए
+S|आपका बिजली कनेक्शन आज रात काट दिया जाएगा, तुरंत इस नंबर पर कॉल करें
+S|आपने 10 लाख की लॉटरी जीती है, प्रोसेसिंग शुल्क 5000 जमा करें
+S|आपका केवाईसी अपडेट नहीं हुआ है, खाता बंद हो जाएगा, लिंक पर क्लिक करें
+S?|हमारे ग्रुप में निवेश करें, पैसा 10 दिन में दोगुना
+S|आपके बेटे को पुलिस ने पकड़ लिया है, छुड़ाने के लिए अभी पैसे भेजो

@@ -41,7 +41,7 @@ object RuleScorer {
         Rule("pin", 0.75, "upi pin|atm pin|mpin|cvv|पिन (नंबर|बताओ|बताइए|डाल\\S*)|pin (batao|bataiye|daalo|dalo|dal do|dalna|daalna|enter)"),
         Rule("digital_arrest", 0.92, "digital arrest|डिजिटल अरेस्ट|डिजिटल गिरफ्तारी"),
         Rule("authority", 0.45, "\\b(cbi|ncb|crime branch|cyber cell|customs|narcotics|income tax department|trai|enforcement directorate)\\b|सीबीआई|कस्टम(?!र)|क्राइम ब्रांच|पुलिस स्टेशन|police officer|customs officer|mumbai police|delhi police|पुलिस (?:अधिकारी|वाले)|कस्टम (?:अधिकारी|विभाग)|नारकोटिक्स"),
-        Rule("arrest", 0.55, "\\barrest\\w*|giraftar\\w*|warrant|गिरफ्तार|वारंट|\\bfir\\b|case (darj|register)|money laundering|मनी लॉन्ड्रिंग"),
+        Rule("arrest", 0.55, "\\barrest\\w*|giraftar\\w*|warrant(?!y|ies)|गिरफ्तार|वारंट(?!ी)|\\bfir\\b|case (darj|register)|money laundering|मनी लॉन्ड्रिंग"),
         Rule("parcel", 0.30, "\\bparcel\\b|\\bcourier\\b|fedex|पार्सल|कूरियर"),
         Rule("contraband", 0.55, "\\bdrugs\\b|ड्रग्स|narcotics? (?:found|items)|illegal (items|passport)|fake passport|नशीली|मादक"),
         Rule("secrecy", 0.75, "kisi (?:aur |or )?ko (mat|na|nahi) (batana|bataye|bataiye|batayein)|don'?t tell anyone|do not tell anyone|किसी को (मत|न|नहीं) बता"),
@@ -56,7 +56,7 @@ object RuleScorer {
         Rule("prize", 0.35, "lottery|lucky draw|\\bprize\\b|you have won|aapne jeeta|इनाम|लॉटरी|\\bkbc\\b"),
         Rule("prize_fee", 0.80, "$PRIZE_W\\W+(?:\\w+\\W+){0,12}$FEE_W|$FEE_W\\W+(?:\\w+\\W+){0,12}$PRIZE_W"),
         Rule("bank_claim", 0.30, "(bank|sbi|hdfc|icici|axis|rbi|paytm|phonepe) (se|from) (bol|baat|speaking|calling)|बैंक से बोल"),
-        Rule("app_install", 0.55, "\\.apk\\b|app (download|install) (karo|kijiye|karein)|link (par|pe) click|लिंक पर क्लिक"),
+        Rule("app_install", 0.55, "\\.apk\\b|app (download|install) (karo|kijiye|karein)|link (par|pe) click(?!\\s+(?:na|mat|nahi|mat karo|na karein))|लिंक पर क्लिक(?!\\s*(?:न|ना|मत)\\b)"),
         // "processing fee" counts as loan evidence only next to loan wording, so a lottery fee is not typed LOAN_APP.
         Rule("loan", 0.40, "instant loan|pre-?approved loan|\\bloan\\b.{0,80}processing fee|processing fee.{0,80}\\bloan\\b|लोन (मंजूर|अप्रूव)"),
         Rule("video_stay", 0.60, "video call (pe|par) (raho|rahiye|rahna)|camera (on|chalu) (rakho|rakhiye)"),
@@ -95,7 +95,7 @@ object RuleScorer {
     const val SUSPICIOUS_AT = 0.40
 
     /** "do not share / never share / साझा न करें": a warning, not a request. Removed before the OTP rules run. */
-    private val NO_SHARE = UnicodeRegex.of("(?:do not|don'?t|never|not to)\\s+(?:share|disclose)|\\bshare\\s+(?:na|nahi|mat)\\s+kar\\w*|\\b(?:na|nahi|mat)\\s+bata\\w*|(?:साझा|शेयर)\\s+(?:न|ना|नहीं|मत)\\s+कर\\S*")
+    private val NO_SHARE = UnicodeRegex.of("(?:do not|don'?t|never|not to)\\s+(?:share|disclose)|\\bshare\\s+(?:na|nahi|mat)\\s+kar\\w*|\\b(?:na|nahi|mat)\\s+bata\\w*|\\bkisi\\s+(?:ko|se)\\s+(?:bhi\\s+)?(?:na|nahi|mat)\\s+(?:de|dein|do|dijiye|dena|batayein|bataye)\\b|(?:साझा|शेयर)\\s+(?:न|ना|नहीं|मत)\\s+कर\\S*|किसी\\s+(?:को|से)\\s+(?:भी\\s+)?(?:न|ना|नहीं|मत)\\s+(?:दें|बताएं|बताएँ|बताइए)")
 
     /**
      * Every digit (ASCII and Devanagari) and UPI-like id never leaves the scorer: triggers reach the log and evidence ZIP.
@@ -122,6 +122,21 @@ object RuleScorer {
         "zaru?rat nahi|zaroorat nahi|no need|मत भेजना|ज़रूरत नहीं|\\b(?:mummy|papa|maa|bhai|didi|bhaiya|mom|dad)\\s+ko\\s+.{0,15}?(?:transfer|bhej)"))
     /** Public-awareness messages name the police and say "never share OTP": they are advice, not an authority's threat. */
     private val AWARENESS = UnicodeRegex.of("advisory|awareness|beware|report (?:any )?(?:fraud|cyber ?crime)|cybercrime\\.gov\\.in|\\b1930\\b")
+    /**
+     * "SBI will never ask you to install AnyDesk", "bank kabhi OTP nahi maangta": the sender says what it will NOT do.
+     * Cancels the ask-shaped rules (remote app, install, bare OTP, PIN, secrecy) unless someone is asked for the code; an explicit
+     * "share the OTP" (otp_share) always stays, since scammers open with "the bank never asks, but…".
+     */
+    private val NEVER_ASK = UnicodeRegex.of(TextNormalizer.foldScript(
+        "\\b(?:will|would|does|do)\\s+(?:never|not)\\s+(?:ask|call|request|message)|\\bnever\\s+(?:asks?|calls?|requests?)\\b|" +
+            "\\bkabhi(?:\\s+bhi)?\\b.{0,40}?\\b(?:nahi|nahin)\\s+(?:maang\\w*|puchh?\\w*|karta|karti|karte)|कभी(?:\\s+भी)?.{0,40}?(?:नहीं|न)\\s+(?:मांग|माँग|पूछ)\\S*"))
+    /** Talking about a scam ("did you hear about the digital arrest fraud? just hang up") is not the scam itself. */
+    private val ABOUT_SCAM = UnicodeRegex.of(TextNormalizer.foldScript(
+        "(?:digital arrest|डिजिटल अरेस्ट)\\s+(?:fraud|scam|ka fraud|wala fraud|धोखा\\S*|फ्रॉड|ठगी)|\\b(?:just|simply)\\s+hang\\s+up|" +
+            "(?:phone|call)\\s+(?:kaat|kat)\\s+(?:do|dena|dijiye)|फोन\\s+काट\\s+(?:दें|दो|दीजिए)"))
+    private val OTP_WORD = UnicodeRegex.of("\\botp\\b|ओटीपी|one[- ]time password|verification code")
+    private val ASK_SHAPED = setOf("remote_app", "app_install", "otp", "pin", "secrecy")
+    private val ARREST_TAGS = setOf("digital_arrest", "arrest", "authority", "stay_on_call", "video_stay", "family_emerg")
     private val RECHARGE = UnicodeRegex.of("\\brecharg\\w*|रिचार्ज")
     private val ID_KYC = UnicodeRegex.of("kyc|aadhaa?r|केवाईसी|आधार")
     /** A bank confirming a block the user asked for, or a SIM "recharge to keep it active" reminder. */
@@ -141,6 +156,10 @@ object RuleScorer {
             if (isOtp && handover) continue
             // A do-not-share notice with no ask is a genuine OTP delivery: the bare "otp" mention is cancelled too.
             if (r.tag == "otp" && notice && matched.none { it.first.tag == "otp_share" }) continue
+            if (r.tag in ASK_SHAPED && !asked && NEVER_ASK.containsMatchIn(text)) continue
+            // A do-not-tell line inside an OTP delivery is the bank's notice, not a caller asking for secrecy.
+            if (r.tag == "secrecy" && notice && OTP_WORD.containsMatchIn(text)) continue
+            if (r.tag in ARREST_TAGS && ABOUT_SCAM.containsMatchIn(text)) continue
             if (r.tag == "family_emerg" && FAMILY_OK.containsMatchIn(text)) continue
             if (r.tag == "authority" && AWARENESS.containsMatchIn(text)) continue
             if (r.tag == "account_block" && (OWN_BLOCK.containsMatchIn(text) || (RECHARGE.containsMatchIn(text) && !ID_KYC.containsMatchIn(text)))) continue

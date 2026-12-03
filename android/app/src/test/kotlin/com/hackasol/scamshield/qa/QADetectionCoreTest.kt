@@ -193,7 +193,7 @@ class QADetectionCoreTest {
     }
 
     // ---------- Fusion ----------
-    private fun llm(l: Label, c: Double, t: ScamType? = null, reason: String = "llm") = LlmResult(l, c, reason, t)
+    private fun llm(l: Label, c: Double, t: ScamType? = null, reason: String = "llm") = LlmResult(l, c, reason, t, fineTuned = true)
     private fun rr(score: Double) = RuleResult(score, when { score >= 0.75 -> Label.SCAM; score >= 0.4 -> Label.SUSPICIOUS; else -> Label.SAFE }, listOf("t"), "rule")
 
     @Test fun `QA_fusion_rulesNeverLowerAnyModelLabelOverFullGrid`() {

@@ -37,6 +37,8 @@ object GemmaClassifier {
     @Volatile var modelPath: String? = null; private set
 
     @Volatile private var llm: LlmInference? = null
+    /** Debuggable builds also log the start of the raw reply (it can echo message text, so never in release). */
+    @Volatile private var debuggable = false
     private val mutex = Mutex()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO +
         CoroutineExceptionHandler { _, t -> Log.e(TAG, "uncaught", t) })
@@ -102,6 +104,7 @@ object GemmaClassifier {
     fun ensureLoaded(ctx: Context, force: Boolean = false) {
         if (!force && (status == Status.READY || status == Status.LOADING)) return
         val appCtx = ctx.applicationContext
+        debuggable = (appCtx.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
         val file = findModel(appCtx)
         if (file == null) {
             status = Status.NOT_FOUND; message = "No .task model found"; return
@@ -163,10 +166,13 @@ object GemmaClassifier {
                         .setRandomSeed(0)
                         .build()
                     session = LlmInferenceSession.createFromOptions(engine, sOpts)
-                    session.addQueryChunk(GemmaPrompt.build(text, context, contextLabel))
+                    val file = modelPath?.let { File(it).name }
+                    val fineTuned = ModelCatalog.isFineTuned(file)
+                    session.addQueryChunk(GemmaPrompt.build(text, context, contextLabel, ModelCatalog.promptStyle(file)))
                     val raw = session.generateResponse()
-                    Log.d(TAG, "rawLen=${raw.length}")   // the raw reply can echo the message text
-                    LlmOutputParser.parse(raw)
+                    Log.d(TAG, "rawLen=${raw.length} ft=$fineTuned")   // the raw reply can echo the message text
+                    if (debuggable) Log.d(TAG, "raw=" + raw.take(300).replace('\n', '⏎'))
+                    LlmOutputParser.parse(raw)?.copy(fineTuned = fineTuned)
                 } catch (t: Throwable) {
                     Log.e(TAG, "inference failed", t)
                     null

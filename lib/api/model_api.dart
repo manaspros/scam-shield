@@ -12,6 +12,7 @@ class ModelSpec {
     this.url,
     this.isNew = false,
     this.note = const {},
+    this.sha256,
   });
 
   factory ModelSpec.fromMap(Map<Object?, Object?> m) => ModelSpec(
@@ -23,6 +24,7 @@ class ModelSpec {
         minRamMb: (m['minRamMb'] as num?)?.toInt() ?? 0,
         tier: '${m['tier'] ?? 'balanced'}',
         isNew: m['isNew'] == true,
+        sha256: _sha(m['sha256']),
         note: {
           for (final e in ((m['note'] as Map?) ?? const {}).entries)
             if (e.value is String) '${e.key}': e.value as String,
@@ -32,6 +34,14 @@ class ModelSpec {
   final String id, name, file, tier;
   final String? url;
   final int sizeMb, minRamMb;
+
+  /// Lower-case hex SHA-256 of the file (models.json `sha256`); native deletes a download that does not match.
+  final String? sha256;
+
+  static String? _sha(Object? v) {
+    final s = v is String ? v.trim().toLowerCase() : '';
+    return RegExp(r'^[0-9a-f]{64}$').hasMatch(s) ? s : null;
+  }
 
   /// Shown with a NEW badge (set in models.json).
   final bool isNew;
@@ -44,7 +54,7 @@ class ModelSpec {
 
   /// What native needs to download this model.
   Map<String, Object?> toArgs() =>
-      {'modelId': id, 'name': name, 'file': file, 'url': url, 'sizeMb': sizeMb, 'minRamMb': minRamMb};
+      {'modelId': id, 'name': name, 'file': file, 'url': url, 'sizeMb': sizeMb, 'minRamMb': minRamMb, 'sha256': sha256};
 
   bool get available => url != null;
 
@@ -80,6 +90,22 @@ const kFallbackCatalog = <ModelSpec>[
       sizeMb: 555,
       minRamMb: 4000,
       tier: 'balanced'),
+  // ScamShield's fine-tuned model (LoRA on Gemma 3 1B). Last hosted entry, so it is recommended on every phone that
+  // fits a 1B model. Kotlin twin: ModelCatalog.FINE_TUNED_ID. "-ft" in the file name makes native use the short prompt.
+  ModelSpec(
+      id: 'scamshield-gemma3-1b-ft-v2',
+      name: 'ScamShield LLM · v2',
+      file: 'scamshield-gemma3-1b-ft-v2.task',
+      url: 'https://github.com/manaspros/scam-shield/releases/download/model-v2/scamshield-gemma3-1b-ft-v2.task',
+      sizeMb: 552,
+      minRamMb: 4000,
+      tier: 'best',
+      isNew: true,
+      sha256: 'b24b35165a9747441df9d183afec4239b7b0a752de22baf8fd59184598e82037',
+      note: {
+        'en': 'Trained on Indian scams · far fewer false alarms · 4x faster',
+        'hi': 'भारतीय स्कैम पर प्रशिक्षित · कम झूठी चेतावनी · 4 गुना तेज़'
+      }),
   ModelSpec(id: 'gemma3n-e2b', name: 'Gemma 3n · E2B', file: 'gemma-3n-E2B-it-int4.task', sizeMb: 3100, minRamMb: 8000, tier: 'best'),
 ];
 

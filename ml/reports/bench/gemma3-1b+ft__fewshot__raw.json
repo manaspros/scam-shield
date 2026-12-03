@@ -1,0 +1,109 @@
+{
+  "system": "gemma3-1b+ft/fewshot/raw",
+  "model": "gemma3-1b",
+  "prompt": "fewshot",
+  "template": "raw",
+  "adapter": "out/lora/gemma3-1b-e2",
+  "hf_id": "google/gemma-3-1b-it",
+  "licence": "Gemma terms",
+  "rows": 325,
+  "binary": {
+    "overall": {
+      "precision": 0.9380530973451328,
+      "recall": 0.9769585253456221,
+      "fpr": 0.12962962962962962,
+      "macro_f1": 0.8571968492212395,
+      "counts": {
+        "n": 325,
+        "tp": 212,
+        "fp": 14,
+        "fn": 5,
+        "tn": 94
+      },
+      "unparsed": 0
+    },
+    "per_language": {
+      "en": {
+        "precision": 0.9873417721518988,
+        "recall": 1.0,
+        "fpr": 0.02857142857142857,
+        "macro_f1": 0.8798782899247296,
+        "counts": {
+          "n": 113,
+          "tp": 78,
+          "fp": 1,
+          "fn": 0,
+          "tn": 34
+        },
+        "unparsed": 0
+      },
+      "hi": {
+        "precision": 0.9102564102564102,
+        "recall": 0.9726027397260274,
+        "fpr": 0.2,
+        "macro_f1": 0.8896116138763197,
+        "counts": {
+          "n": 108,
+          "tp": 71,
+          "fp": 7,
+          "fn": 2,
+          "tn": 28
+        },
+        "unparsed": 0
+      },
+      "hinglish": {
+        "precision": 0.9130434782608695,
+        "recall": 0.9545454545454546,
+        "fpr": 0.15789473684210525,
+        "macro_f1": 0.7333699633699633,
+        "counts": {
+          "n": 104,
+          "tp": 63,
+          "fp": 6,
+          "fn": 3,
+          "tn": 32
+        },
+        "unparsed": 0
+      }
+    }
+  },
+  "labels": {
+    "accuracy": 0.9384615384615385,
+    "macro_f1": 0.9229752961188128,
+    "scam_missed_rate": 0.018292682926829267,
+    "confusion": {
+      "SAFE": {
+        "SAFE": 94,
+        "SCAM": 4,
+        "SUSPICIOUS": 10,
+        "UNPARSED": 0
+      },
+      "SCAM": {
+        "SAFE": 3,
+        "SCAM": 161,
+        "SUSPICIOUS": 0,
+        "UNPARSED": 0
+      },
+      "SUSPICIOUS": {
+        "SAFE": 2,
+        "SCAM": 1,
+        "SUSPICIOUS": 50,
+        "UNPARSED": 0
+      }
+    }
+  },
+  "cost": {
+    "prompt_tokens_mean": 960.3323076923077,
+    "output_tokens_mean": 28.264615384615386,
+    "eos_rate": 1.0,
+    "phone_ms_estimate": 3583.773266511472,
+    "phone_ref": "Galaxy S24 Ultra, CPU",
+    "file_mb": 529,
+    "ram_mb": 1100,
+    "params_m": 1000,
+    "host_batch_s": 10.8,
+    "host_single_ms_median": 337,
+    "host_device": "cuda"
+  },
+  "split": "test"
+}

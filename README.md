@@ -62,6 +62,8 @@ A general-purpose AI panics at every bank SMS, and an app that cries wolf gets u
 
 Qwen3.5 0.8B fine-tuned → merged → `.litertlm` int8 (754 MB): **607 ms per message** on CPU, 2.3× faster than the base model file.
 
+**In the app today: ScamShield LLM v2** (Gemma 3 1B + LoRA, int4 `.task`, 552 MB). Measured through the real app on an Android emulator: it flags **1.7%** of everyday messages (the base model flagged 23%), warns on **96.7%** of scams, and takes about **0.9 s** per message. Details: [`docs/benchmark.md`](docs/benchmark.md#what-the-app-ships-scamshield-llm-v2-gemma-3-1b-lora-int4-task).
+
 <p align="center">
   <img src="docs/benchmark/false_alarms.png" width="49%"> <img src="docs/benchmark/accuracy.png" width="49%">
 </p>

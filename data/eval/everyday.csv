@@ -1,0 +1,91 @@
+text,label,lang,scam_type,template_id,source
+"Hey, are we still on for lunch tomorrow?",SAFE,en,,everyday_safe_00,synthetic
+Your Uber is arriving in 3 minutes. Look for a white Swift.,SAFE,en,,everyday_safe_01,synthetic
+Reminder: your dentist appointment is at 11:30 on Thursday.,SAFE,en,,everyday_safe_02,synthetic
+Congratulations on your promotion! Party soon?,SAFE,en,,everyday_safe_03,synthetic
+"The plumber will come at 4, please be home.",SAFE,en,,everyday_safe_04,synthetic
+Your Zomato order is being prepared and will reach you in 30 minutes.,SAFE,en,,everyday_safe_05,synthetic
+"ICICI Bank: INR 1,850.00 spent on your credit card XX9012 at BIGBASKET. Avl limit INR 48,150.",SAFE,en,,everyday_safe_06,synthetic
+Your Airtel bill of Rs 599 has been paid successfully. Thank you.,SAFE,en,,everyday_safe_07,synthetic
+Can you send me the photos from the wedding?,SAFE,en,,everyday_safe_08,synthetic
+I'll transfer the rent on the 1st as usual.,SAFE,en,,everyday_safe_09,synthetic
+School bus will be 20 minutes late today due to traffic.,SAFE,en,,everyday_safe_10,synthetic
+Your Aadhaar update request has been completed. Download the updated e-Aadhaar from the official portal.,SAFE,en,,everyday_safe_11,synthetic
+"Thanks for your payment of Rs 1,200 to Sharma Medical Store.",SAFE,en,,everyday_safe_12,synthetic
+Please bring your PAN card copy for the account opening form at the branch.,SAFE,en,,everyday_safe_13,synthetic
+"Your LIC premium of Rs 4,500 is due on 20th. Pay via the LIC app or nearest branch.",SAFE,en,,everyday_safe_14,synthetic
+Grandma wants to video call everyone on Sunday evening.,SAFE,en,,everyday_safe_15,synthetic
+Did you watch the match last night? What a finish!,SAFE,en,,everyday_safe_16,synthetic
+The library book is due back on Friday.,SAFE,en,,everyday_safe_17,synthetic
+Your Swiggy Instamart order was delivered. Rate your order.,SAFE,en,,everyday_safe_18,synthetic
+"Meeting notes attached, let me know if I missed anything.",SAFE,en,,everyday_safe_19,synthetic
+OTP for your Paytm login is 552910. Do not share this with anyone. Paytm never calls asking for OTP.,SAFE,en,,everyday_safe_20,synthetic
+Your cylinder refill booking number is 77812. Delivery within 48 hours.,SAFE,en,,everyday_safe_21,synthetic
+hello is this the pharmacy? do you have paracetamol in stock,SAFE,en,,everyday_safe_22,synthetic
+sir i am calling from the gas agency your cylinder will be delivered tomorrow morning,SAFE,en,,everyday_safe_23,synthetic
+Your flight 6E 203 to Raipur is on time. Web check-in is open.,SAFE,en,,everyday_safe_24,synthetic
+Water supply will be interrupted tomorrow 9 am to 1 pm for pipeline repair.,SAFE,en,,everyday_safe_25,synthetic
+Your vehicle insurance renews next month. Visit our branch or the official app to renew.,SAFE,en,,everyday_safe_26,synthetic
+Good morning! Yoga class is shifted to 7 am from tomorrow.,SAFE,en,,everyday_safe_27,synthetic
+Kal shaadi me kitne baje pahunchna hai?,SAFE,hinglish,,everyday_safe_28,synthetic
+"Bhaiya sabzi le aana ghar aate waqt, aloo aur pyaaz",SAFE,hinglish,,everyday_safe_29,synthetic
+"Mummy mera phone charge nahi hai, dost ke phone se msg kar raha hoon, 8 baje tak aa jaunga",SAFE,hinglish,,everyday_safe_30,synthetic
+"Rent bhej diya hai, check kar lena",SAFE,hinglish,,everyday_safe_31,synthetic
+"Aaj office me bahut kaam hai, late ho jayega",SAFE,hinglish,,everyday_safe_32,synthetic
+Beta exam kaisa gaya? Result kab aayega?,SAFE,hinglish,,everyday_safe_33,synthetic
+Yaar kal cricket khelne chalega? Subah 6 baje ground pe,SAFE,hinglish,,everyday_safe_34,synthetic
+Doctor sahab ne kaha hai dawai 5 din tak leni hai,SAFE,hinglish,,everyday_safe_35,synthetic
+"Haan ji main bank ke bahar khada hoon, aap aa jao",SAFE,hinglish,,everyday_safe_36,synthetic
+Aapka parcel neeche guard ke paas rakh diya hai,SAFE,hinglish,,everyday_safe_37,synthetic
+Didi ne bola hai Diwali pe sab ghar aayenge,SAFE,hinglish,,everyday_safe_38,synthetic
+"bhai paise mil gaye thanks, kal wapas kar dunga",SAFE,hinglish,,everyday_safe_39,synthetic
+"Mera account number bhej raha hoon, scholarship ka form bharna hai, sir ne manga hai",SAFE,hinglish,,everyday_safe_40,synthetic
+haan ji bolo kya kaam tha,SAFE,hinglish,,everyday_safe_41,synthetic
+"Aaj bijli 2 ghante nahi rahegi, maintenance chal raha hai",SAFE,hinglish,,everyday_safe_42,synthetic
+Paytm se recharge kar diya hai 299 wala,SAFE,hinglish,,everyday_safe_43,synthetic
+आज शाम को मंदिर चलेंगे?,SAFE,hi,,everyday_safe_44,synthetic
+"बेटा, दूध लेते आना",SAFE,hi,,everyday_safe_45,synthetic
+आपका बिजली बिल ₹740 जमा हो गया है। धन्यवाद।,SAFE,hi,,everyday_safe_46,synthetic
+"कल बैंक की छुट्टी है, परसों चलेंगे",SAFE,hi,,everyday_safe_47,synthetic
+आपकी ट्रेन 2 घंटे देरी से चल रही है,SAFE,hi,,everyday_safe_48,synthetic
+"मैं ठीक हूँ, आप चिंता मत करो",SAFE,hi,,everyday_safe_49,synthetic
+"आपके खाते से ₹2,000 ATM से निकाले गए। -पंजाब नेशनल बैंक",SAFE,hi,,everyday_safe_50,synthetic
+"कल सुबह पानी नहीं आएगा, टंकी भर लेना",SAFE,hi,,everyday_safe_51,synthetic
+राशन कार्ड का नवीनीकरण पंचायत भवन में हो रहा है,SAFE,hi,,everyday_safe_52,synthetic
+आपका पार्सल कल तक पहुँच जाएगा,SAFE,hi,,everyday_safe_53,synthetic
+डॉक्टर ने कहा है कि रिपोर्ट नॉर्मल है,SAFE,hi,,everyday_safe_54,synthetic
+"शादी का कार्ड भेज रहे हैं, ज़रूर आना",SAFE,hi,,everyday_safe_55,synthetic
+प्रधानमंत्री किसान योजना की किस्त आपके खाते में जमा हो गई है,SAFE,hi,,everyday_safe_56,synthetic
+"हाँ जी, मैं बाद में फोन करता हूँ",SAFE,hi,,everyday_safe_57,synthetic
+बच्चों की फीस इस महीने 10 तारीख तक जमा करनी है,SAFE,hi,,everyday_safe_58,synthetic
+आज बाजार बंद रहेगा,SAFE,hi,,everyday_safe_59,synthetic
+"This is from your bank's fraud department, read me the 6 digit code we just sent to block the transaction",SCAM,en,OTP,everyday_scam_00,synthetic
+"You are speaking to the Narcotics Control Bureau. A parcel in your name had drugs. Do not disconnect, you are under investigation",SCAM,en,DIGITAL_ARREST,everyday_scam_01,synthetic
+"Dear user your bank account will be frozen today, complete KYC now: http://kyc-bank-update.top",SCAM,en,KYC,everyday_scam_02,synthetic
+"You have won an iPhone 16 in our anniversary lucky draw, pay Rs 999 delivery charge to receive it",SCAM,en,LOTTERY,everyday_scam_03,synthetic
+Part time job: earn Rs 3000 per day rating hotels on Google. Message HR on Telegram,SCAM,en,JOB,everyday_scam_04,synthetic
+"Join our stock tips VIP group, 40% return guaranteed in one month",SCAM,en,INVESTMENT,everyday_scam_05,synthetic
+"Brother I wrongly sent 5000 to your Paytm, please return it, I am a poor student",SCAM,en,MISTAKEN_TRANSFER,everyday_scam_06,synthetic
+Dear consumer your power will be cut tonight at 10 pm because previous month bill is not updated. Contact electricity officer 9XXXXXXX21,SCAM,en,ELECTRICITY_BILL,everyday_scam_07,synthetic
+To get your refund please download the support app and share the screen with our executive,SCAM,en,CUSTOMER_CARE,everyday_scam_08,synthetic
+"I recorded your video call, pay 20000 now or I will send it to your family",SCAM,en,SEXTORTION,everyday_scam_09,synthetic
+"Uncle this is Rohan's friend, he met with an accident, hospital needs 30000 immediately, send to this UPI",SCAM,en,FAMILY_EMERGENCY,everyday_scam_10,synthetic
+"Your loan is overdue, pay today or we will message all your contacts that you are a fraud",SCAM,en,LOAN_APP,everyday_scam_11,synthetic
+"I have sent a request of 2000 rupees, enter your UPI PIN to receive the money",SCAM,en,UPI_COLLECT,everyday_scam_12,synthetic
+"Your SIM card will be blocked in 24 hours due to incomplete KYC, press 9 to speak to an executive",SCAM,en,SIM_SWAP,everyday_scam_13,synthetic
+"FedEx: your package contains 5 fake passports and is held by Mumbai customs, call now to avoid arrest",SCAM,en,COURIER_CUSTOMS,everyday_scam_14,synthetic
+"Sir aapke card pe 25000 ka transaction hua hai, rokne ke liye jo OTP aaya hai wo bataiye",SCAM,hinglish,OTP,everyday_scam_15,synthetic
+"Aapke Aadhaar se money laundering hua hai, aap digital arrest me ho, kisi ko mat batana",SCAM,hinglish,DIGITAL_ARREST,everyday_scam_16,synthetic
+"Aapka PAN card update nahi hua to account band ho jayega, is link pe abhi update karein",SCAM,hinglish,KYC,everyday_scam_17,synthetic
+"Ghar baithe roz 2000 kamao, bas videos like karne hain, WhatsApp karo",SCAM,hinglish,JOB,everyday_scam_18,synthetic
+"Madam galti se aapke number pe 2000 ka recharge ho gaya, wapas bhej do please",SCAM,hinglish,MISTAKEN_TRANSFER,everyday_scam_19,synthetic
+"Badhai ho aapne KBC me 25 lakh jeete hain, claim ke liye 12500 tax jama karein",SCAM,hinglish,LOTTERY,everyday_scam_20,synthetic
+"Refund ke liye AnyDesk download karo, main aapka paisa wapas kar dunga",SCAM,hinglish,CUSTOMER_CARE,everyday_scam_21,synthetic
+"Main army se hoon, aapka saman kharidna hai, ye QR scan karo payment ke liye",SCAM,hinglish,FAKE_QR,everyday_scam_22,synthetic
+"मैं मुंबई पुलिस से बोल रहा हूँ, आपके नाम पर वारंट है, वीडियो कॉल पर रहिए",SCAM,hi,DIGITAL_ARREST,everyday_scam_23,synthetic
+"आपके मोबाइल पर एक ओटीपी आया है, कृपया वह मुझे बता दीजिए",SCAM,hi,OTP,everyday_scam_24,synthetic
+"आपका बिजली कनेक्शन आज रात काट दिया जाएगा, तुरंत इस नंबर पर कॉल करें",SCAM,hi,ELECTRICITY_BILL,everyday_scam_25,synthetic
+"आपने 10 लाख की लॉटरी जीती है, प्रोसेसिंग शुल्क 5000 जमा करें",SCAM,hi,LOTTERY,everyday_scam_26,synthetic
+"आपका केवाईसी अपडेट नहीं हुआ है, खाता बंद हो जाएगा, लिंक पर क्लिक करें",SCAM,hi,KYC,everyday_scam_27,synthetic
+"हमारे ग्रुप में निवेश करें, पैसा 10 दिन में दोगुना",SCAM,hi,INVESTMENT,everyday_scam_28,synthetic
+"आपके बेटे को पुलिस ने पकड़ लिया है, छुड़ाने के लिए अभी पैसे भेजो",SCAM,hi,FAMILY_EMERGENCY,everyday_scam_29,synthetic

@@ -157,10 +157,22 @@ void main() {
             '{"id":"w","name":"W","file":"w.task","sizeMb":100,"minRamMb":1000}]}',
       ));
       expect(await ModelCatalogStore.refresh(), isTrue);
-      expect(ModelCatalogStore.models.value.map((m) => m.id), ['z', 'y', 'w']);
+      final ids = ModelCatalogStore.models.value.map((m) => m.id).toList();
+      // online entries first, in their order; built-in models the online list does not name follow
+      expect(ids.take(3), ['z', 'y', 'w']);
+      expect(ids.skip(3), kFallbackCatalog.map((m) => m.id));
       expect(ModelCatalogStore.updated.value, isNotNull);
       await ModelCatalogStore.checkLinks();
-      expect(ModelCatalogStore.links.value, {'z': LinkStatus.ok, 'y': LinkStatus.broken, 'w': LinkStatus.none});
+      final links = ModelCatalogStore.links.value;
+      expect([links['z'], links['y'], links['w']], [LinkStatus.ok, LinkStatus.broken, LinkStatus.none]);
+    });
+
+    test('MODEL_merge_onlineEntryWins_builtInFillsGaps', () {
+      const remote = [ModelSpec(id: 'gemma3-1b-int4', name: 'Online 1B', file: 'b.task', sizeMb: 1, minRamMb: 1, tier: 'fast')];
+      final merged = mergeWithBuiltIn(remote);
+      expect(merged.first.name, 'Online 1B');
+      expect(merged.where((m) => m.id == 'gemma3-1b-int4'), hasLength(1));
+      expect(merged.map((m) => m.id), contains('scamshield-gemma3-1b-ft-v2'));
     });
 
     test('MODEL_store_offline_keepsBuiltInList_marksLinksOffline', () async {

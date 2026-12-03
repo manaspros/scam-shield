@@ -83,7 +83,7 @@ object ModelDownloader {
             val free = StatFs(modelsDir(app).absolutePath).availableBytes
             if (free < needMb * 1024L * 1024L) return@withContext err("Not enough storage: need ~$needMb MB free, have ${free / (1024 * 1024)} MB")
             reachability(url)?.let { return@withContext err(it) }
-            prefs(app).edit().putString("downloadFile", spec.file).apply()
+            prefs(app).edit().putString("downloadFile", spec.file).putString("downloadSha256", spec.sha256).apply()
             partFile(app).delete()
             val req = DownloadManager.Request(Uri.parse(url))
                 .setTitle("AI model")
@@ -179,10 +179,30 @@ object ModelDownloader {
             EventBus.emit("download", mapOf("status" to "FAILED", "message" to "Downloaded file is too small — wrong URL?"))
             return
         }
+        val want = prefs(ctx).getString("downloadSha256", null)
+        if (want != null) {
+            val got = try { sha256(part) } catch (t: Throwable) { Log.e(TAG, "hash failed", t); null }
+            if (got != want) {
+                Log.w(TAG, "sha256 mismatch for $name: got $got")
+                part.delete()
+                EventBus.emit("download", mapOf("status" to "FAILED", "message" to "Downloaded file is damaged or not the expected model. Please download again."))
+                return
+            }
+        }
         if (part != dest) { dest.delete(); part.renameTo(dest) }
         GemmaClassifier.setPreferred(ctx, name)
         EventBus.emit("download", mapOf("status" to "INSTALLED", "message" to "Model downloaded — loading…"))
         GemmaClassifier.ensureLoaded(ctx, force = true)
+    }
+
+    /** Streams the file; ~2-3 s for a 550 MB model on a phone. Called on the poll coroutine (IO). */
+    private fun sha256(f: File): String {
+        val md = java.security.MessageDigest.getInstance("SHA-256")
+        f.inputStream().buffered(1 shl 20).use { inp ->
+            val buf = ByteArray(1 shl 20)
+            while (true) { val n = inp.read(buf); if (n < 0) break; md.update(buf, 0, n) }
+        }
+        return md.digest().joinToString("") { "%02x".format(it) }
     }
 
     fun cancel(ctx: Context) {

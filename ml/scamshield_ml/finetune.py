@@ -37,10 +37,15 @@ def train_rows(limit: int | None = None) -> list[Row]:
     return train[:limit]
 
 
-def v2_examples(split: str, prompts: tuple[str, ...] = ("fewshot", "short"), limit: int | None = None) -> list[dict]:
+def v2_examples(split: str, prompts: tuple[str, ...] = ("fewshot", "short"), limit: int | None = None,
+                augment: bool = False) -> list[dict]:
     from scamshield_ml.synth_v2 import load_split
 
     rows = load_split(split)[:limit] if limit else load_split(split)
+    if augment and split == "train":  # train only: val/test stay the held-out v2 templates
+        from scamshield_ml.augment import rows as aug_rows
+
+        rows = rows + aug_rows()
     assert all(r["source"] == "synthetic" for r in rows), "real rows must stay test-only"
     return [format_example(r, p) for r in rows for p in prompts]
 
@@ -63,14 +68,21 @@ def main() -> None:
     ap.add_argument("--data", choices=["v1", "v2"], default="v2")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--augment", action="store_true", help="add scamshield_ml.augment rows to TRAIN")
+    ap.add_argument("--epochs", type=float)
+    ap.add_argument("--out", help="output dir under ml/ (default out/lora/<model>)")
     args = ap.parse_args()
 
     cfg = resolve(yaml.safe_load(args.config.read_text()), args.model)
+    if args.epochs:
+        cfg = {**cfg, "epochs": args.epochs}
+    if args.out:
+        cfg = {**cfg, "output_dir": args.out}
     if args.data == "v1":
         train = [format_example(r) for r in train_rows(args.limit)]
         val = []
     else:
-        train = v2_examples("train", limit=args.limit)
+        train = v2_examples("train", limit=args.limit, augment=args.augment)
         val = v2_examples("val", prompts=("fewshot",), limit=args.limit)
     if args.dry_run:
         print(json.dumps({"config": cfg, "train": len(train), "val": len(val), "first": train[0]},

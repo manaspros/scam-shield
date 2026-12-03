@@ -24,6 +24,12 @@ object FusionWeights {
     /** Context reasons added to triggers. */
     const val MAX_CONTEXT_REASONS = 3
 
+    /**
+     * Base-model guard. A base (not fine-tuned) SLM prompted few-shot calls ~60% of genuine messages SUSPICIOUS or SCAM
+     * (docs/benchmark.md), so when the rules found nothing its alarm is only believed when it is SCAM at or above this
+     * confidence, and even then shown as SUSPICIOUS. Our fine-tuned model is trusted as before.
+     */
+    const val BASE_MODEL_ALONE_MIN_CONF = 0.9
     /** Weak signals (normal number, unknown link) must not raise a SAFE message on their own. */
     /** "No money arrived" plus a return-money request: confidence once the context layer has raised it to SUSPICIOUS. */
     const val FAKE_CREDIT_RETURN_CONF = 0.85
@@ -62,15 +68,33 @@ object Fusion {
         }
         var label = llm.label
         var modelConf = llm.confidence
+        var raisedByRules = false
+        if (!llm.fineTuned && rules.label == Label.SAFE && label != Label.SAFE) {
+            // Base model alone: no rule backs it. Demote to SUSPICIOUS (confident SCAM) or SAFE (anything less).
+            if (label == Label.SCAM && modelConf >= FusionWeights.BASE_MODEL_ALONE_MIN_CONF) {
+                label = Label.SUSPICIOUS; modelConf = FusionWeights.RAISED_MODEL_CONF
+            } else {
+                label = Label.SAFE; modelConf = 0.6
+            }
+        }
         if (rules.score >= FusionWeights.RAISE_TO_SCAM_AT && label != Label.SCAM) {
-            label = Label.SCAM; modelConf = FusionWeights.RAISED_MODEL_CONF
+            label = Label.SCAM; modelConf = FusionWeights.RAISED_MODEL_CONF; raisedByRules = true
         } else if (rules.score >= FusionWeights.RAISE_TO_SUSPICIOUS_AT && label == Label.SAFE) {
-            label = Label.SUSPICIOUS; modelConf = FusionWeights.RAISED_MODEL_CONF
+            label = Label.SUSPICIOUS; modelConf = FusionWeights.RAISED_MODEL_CONF; raisedByRules = true
         }
         val confidence = (FusionWeights.GEMMA * modelConf + FusionWeights.RULES * RuleScorer.support(rules, label))
             .coerceIn(0.0, 1.0)
         val type = if (label == Label.SAFE) null else llm.scamType ?: ruleType
-        return FusedResult(label, confidence, type, rules.triggers, "gemma+rules", llm.reason.ifBlank { rules.reason })
+        // The reason must explain the label shown: a demoted base-model alarm drops the model's reason ("Fake CBI threat"
+        // on SAFE), and a label the rules raised drops a model reason written for a lower label ("Normal conversation"
+        // on SUSPICIOUS) for the rules' own.
+        val modelReasonFits = !raisedByRules || llm.label == label
+        val reason = when {
+            label == Label.SAFE && llm.label != Label.SAFE -> rules.reason
+            !modelReasonFits -> rules.reason.ifBlank { llm.reason }
+            else -> llm.reason.ifBlank { rules.reason }
+        }
+        return FusedResult(label, confidence, type, rules.triggers, "gemma+rules", reason)
     }
 
     /** Noisy-OR of the flags' weights (0..1). */

@@ -88,6 +88,9 @@ object TextApi {
 
     suspend fun classify(req: ClassifyRequest): Verdict = classifyLogged(req).first
 
+    /** Same verdict, not written to the alert log. Only for the debug evaluation harness (src/debug), so test runs never show up as "attacks stopped". */
+    suspend fun classifyWithoutLog(req: ClassifyRequest): Verdict = classifyUnlogged(req)
+
     /** Like [classify], plus the timestamp the verdict was logged under (the key "This was a scam / safe" feedback uses). */
     suspend fun classifyLogged(req: ClassifyRequest): Pair<Verdict, Long> {
         val v = classifyUnlogged(req)

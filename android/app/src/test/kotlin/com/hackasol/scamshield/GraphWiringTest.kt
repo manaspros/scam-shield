@@ -50,7 +50,7 @@ class GraphWiringTest {
         assertEquals(noEvent.reason, up.reason)
         assertTrue(up.confidence >= FusionWeights.CONTEXT_RAISED_CONF)
         // SCAM + no flags stays SCAM, unchanged.
-        val scam = LlmResult(Label.SCAM, 0.9, "OTP ask")
+        val scam = LlmResult(Label.SCAM, 0.9, "OTP ask", fineTuned = true)
         val base = Fusion.fuse(scam, RuleScorer.score(text), RuleScorer.scamType(text))
         assertEquals(base, fuse(scam, text, emptyList()))
         // SCAM is never lowered, whatever the flags; SAFE with only weak flags is not raised.
@@ -58,7 +58,7 @@ class GraphWiringTest {
         assertEquals(Label.SCAM, fuse(scam, text, weak + noEvent).label)
         assertEquals(Label.SAFE, fuse(LlmResult(Label.SAFE, 0.9, "Normal"), text, weak).label)
         // SUSPICIOUS -> SCAM needs strong combined evidence; one flag is not enough.
-        val susp = LlmResult(Label.SUSPICIOUS, 0.7, "claim")
+        val susp = LlmResult(Label.SUSPICIOUS, 0.7, "claim", fineTuned = true)
         assertEquals(Label.SUSPICIOUS, fuse(susp, text, listOf(noEvent)).label)
         assertEquals(Label.SCAM, fuse(susp, text, listOf(noEvent, ContextFlag(FlagKind.FAKE_CREDIT, "f"))).label)
     }

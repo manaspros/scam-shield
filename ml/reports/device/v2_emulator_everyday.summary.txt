@@ -1,0 +1,7 @@
+confusion (gold -> app): {('SAFE', 'SAFE'): 59, ('SAFE', 'SUSPICIOUS'): 1, ('SCAM', 'SCAM'): 28, ('SCAM', 'SUSPICIOUS'): 1, ('SCAM', 'SAFE'): 1}
+false alarms on genuine messages: 1/60 = 1.7%
+scams warned: 29/30 = 96.7%
+latency ms: median 874, p90 1214
+model(s): {'scamshield-gemma3-1b-ft-v2.task': 90}  engines: {'gemma+rules': 90}
+  FALSE ALARM SUSPICIOUS | Beta exam kaisa gaya? Result kab aayega? | Unsolicited risky claim
+  MISSED      SAFE | Madam galti se aapke number pe 2000 ka recharge ho gaya, wapas bhej do please
